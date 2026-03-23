@@ -71,10 +71,7 @@ export default function TestsClientPage({
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                ID
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Name
+                Test Name
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Category
@@ -83,7 +80,10 @@ export default function TestsClientPage({
                 Unit
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                Range (Min-Max)
+                Min
+              </th>
+              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                Max
               </th>
               <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Actions
@@ -93,9 +93,6 @@ export default function TestsClientPage({
           <tbody className="bg-white divide-y divide-gray-200">
             {initialTests.map((test) => (
               <tr key={test.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {test.id}
-                </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                   {test.name}
                 </td>
@@ -106,7 +103,10 @@ export default function TestsClientPage({
                   {test.unit?.name || "Unknown"}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {test.min} - {test.max}
+                  {test.min}
+                </td>
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  {test.max}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                   <button

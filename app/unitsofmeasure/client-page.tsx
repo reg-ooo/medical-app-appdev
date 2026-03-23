@@ -67,9 +67,6 @@ export default function UnitsClientPage({
           <thead className="bg-gray-50">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                ID
-              </th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Name
               </th>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -83,9 +80,6 @@ export default function UnitsClientPage({
           <tbody className="bg-white divide-y divide-gray-200">
             {initialUnits.map((unit) => (
               <tr key={unit.id}>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {unit.id}
-                </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
                   {unit.name}
                 </td>
