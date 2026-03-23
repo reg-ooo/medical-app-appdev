@@ -2,11 +2,12 @@
 
 import { query } from '@/lib/db'
 import { revalidatePath } from 'next/cache'
+import { Category } from '@/types'
 
 export async function getCategories() {
   try {
     const { rows } = await query('SELECT * FROM testcategories ORDER BY name ASC')
-    return { success: true, data: rows }
+    return { success: true, data: rows as Category[] }
   } catch (error) {
     console.error(error)
     return { success: false, error: 'Failed to fetch categories' }

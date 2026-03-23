@@ -3,36 +3,16 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createTest, updateTest, deleteTest } from "./actions";
-
-type Unit = {
-  id: any;
-  name: string;
-};
-
-type Category = {
-  id: any;
-  name: string;
-};
-
-type MedicalTest = {
-  id: any;
-  name: string;
-  categoryId: number;
-  unitId: number;
-  min: number;
-  max: number;
-  category?: Category;
-  unit?: Unit;
-};
+import { MedicalTest, Unit, Category } from "@/types";
 
 export default function TestsClientPage({
   initialTests,
   units,
   categories,
 }: {
-  initialTests: any[];
-  units: any[];
-  categories: any[];
+  initialTests: MedicalTest[];
+  units: Unit[];
+  categories: Category[];
 }) {
   const router = useRouter();
   const [isModalOpen, setIsModalOpen] = useState(false);

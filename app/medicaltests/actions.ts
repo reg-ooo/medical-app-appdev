@@ -2,6 +2,7 @@
 
 import { query } from '@/lib/db'
 import { revalidatePath } from 'next/cache'
+import { MedicalTest } from '@/types'
 
 export async function getTests() {
   try {
@@ -9,13 +10,14 @@ export async function getTests() {
       SELECT 
         mt.id, 
         mt.name, 
-        mt.description,
         mt.normalmin, 
         mt.normalmax, 
         mt.idcategory,
         mt.iduom,
         tc.name as "categoryName",
-        u.name as "unitName"
+        tc.description as "categoryDescription",
+        u.name as "unitName",
+        u.description as "unitDescription"
       FROM medicaltests mt
       LEFT JOIN testcategories tc ON mt.idcategory = tc.id
       LEFT JOIN uom u ON mt.iduom = u.id
@@ -26,14 +28,13 @@ export async function getTests() {
     const data = rows.map(row => ({
       id: row.id,
       name: row.name,
-      description: row.description,
       min: row.normalmin,
       max: row.normalmax,
       categoryId: row.idcategory,
       unitId: row.iduom,
-      category: { id: row.idcategory, name: row.categoryName },
-      unit: { id: row.iduom, name: row.unitName }
-    }))
+      category: { id: row.idcategory, name: row.categoryName, description: row.categoryDescription },
+      unit: { id: row.iduom, name: row.unitName, description: row.unitDescription }
+    })) as MedicalTest[]
     
     return { success: true, data }
   } catch (error) {

@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createCategory, updateCategory, deleteCategory } from "./actions";
-
-type Category = {
-  id: any;
-  name: string;
-  description: string | null;
-};
+import { Category } from "@/types";
 
 export default function CategoriesClientPage({
   initialCategories,

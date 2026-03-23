@@ -2,11 +2,12 @@
 
 import { query } from '@/lib/db'
 import { revalidatePath } from 'next/cache'
+import { Unit } from '@/types'
 
 export async function getUnits() {
   try {
     const { rows } = await query('SELECT * FROM uom ORDER BY name ASC')
-    return { success: true, data: rows }
+    return { success: true, data: rows as Unit[] }
   } catch (error) {
     console.error(error)
     return { success: false, error: 'Failed to fetch units' }

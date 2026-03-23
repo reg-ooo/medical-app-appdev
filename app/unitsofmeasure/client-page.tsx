@@ -3,12 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createUnit, updateUnit, deleteUnit } from "./actions";
-
-type Unit = {
-  id: any;
-  name: string;
-  description: string | null;
-};
+import { Unit } from "@/types";
 
 export default function UnitsClientPage({
   initialUnits,
